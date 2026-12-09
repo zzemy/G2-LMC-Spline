@@ -1,86 +1,89 @@
-# G² Interpolating Spline with Local Maximum Curvature
+# G² Interpolating Spline with Local Maximum Curvature（论文复现）
 
-Course reproduction repository for the SIGGRAPH Asia 2025 paper:
+[中文](README.md) | [English](README_EN.md)
+
+本仓库为 SIGGRAPH Asia 2025 论文的课程复现项目：
 
 > **G² Interpolating Spline with Local Maximum Curvature**  
-> Bowen Jiang, Renjie Chen (University of Science and Technology of China)  
+> Bowen Jiang, Renjie Chen (中国科学技术大学)  
 > *ACM Transactions on Graphics* (SIGGRAPH Asia 2025), Vol. 44, No. 6, Article 229, Dec. 2025.  
-> DOI: `10.1145/3763316` | Official Reference: [`bwejiang/G2LMCspline`](https://github.com/bwejiang/G2LMCspline)
+> DOI: `10.1145/3763316` | 官方参考实现：[`bwejiang/G2LMCspline`](https://github.com/bwejiang/G2LMCspline)
 
 ---
 
-## Overview
+## 简介
 
-This project reproduces a constructive, optimization-free **G²-continuous interpolating spline** whose local curvature maxima occur strictly at the input control points. Each curve segment blends two local quadratic Bézier interpolants using a parametric quartic Bézier blending function, yielding:
+本项目复现一种无需全局优化的 **G² 连续插值样条**构造方法，使曲线的局部曲率极大值严格落在给定控制点上。算法通过四次 Bézier 混合函数对相邻局部二次 Bézier 插值函数进行混合，具备以下特性：
 
-- **Exact control point interpolation** and **G² continuity** across all joints;
-- **Local Maximum Curvature (LMC)** aligned strictly at control points;
-- **Per-point curvature control** (`a_i > 0`) for smooth-to-sharp shape tuning;
-- **Compact local support** without global linear/nonlinear solves;
-- **Cusp-free and intersection-free** geometry guaranteed by convex feasible regions.
+- **精确插值与 G² 连续**：严格经过全部输入控制点，连接处切向与曲率连续；
+- **局部最大曲率（LMC）**：绝对曲率峰值位置严格对齐控制点，无多余波纹；
+- **曲率参数可控**：通过单点参数 `a_i > 0` 独立调节控制点处尖锐度；
+- **紧支集与局部求解**：仅依赖局部三邻域闭式/低次方程求解，修改单点不影响远端曲线段；
+- **无尖点与无自交**：由凸四边形可行域保证单段无尖点、无自交且相邻段互不相交。
 
 ---
 
-## Repository Structure
+## 仓库结构
 
 ```text
 .
-├── README.md
+├── README.md                                  # 项目说明（中文）
+├── README_EN.md                               # 项目说明（English）
 ├── docs/
-│   └── algorithm_derivation.md          # Complete mathematical derivation, pseudocode, and comparison metrics
+│   └── algorithm_derivation.md                # 算法推导、公式整理与实现伪代码
 ├── datasets/
-│   ├── README.md                        # Dataset specification and usage guide
-│   ├── 01_octagon_closed.json           # Regular octagon & non-uniform ellipse (closed)
-│   ├── 02_star_closed.json              # 4-pointed & 5-pointed stars (closed, alternating curvature)
-│   ├── 03_s_curve_open.json             # Smooth S-curve & collinear flat-point case (open)
-│   ├── 04_cad_cam_nonuniform.json       # 1:8 non-uniform CAD bracket & cam lobe
-│   └── 05_curvature_tuning_and_locality.json  # Curvature parameter presets & single-point perturbation
+│   ├── README.md                              # 测试控制点数据集说明
+│   ├── 01_octagon_closed.json                 # 正八边形与非均匀椭圆（闭合）
+│   ├── 02_star_closed.json                    # 4 角 / 5 角星形凹凸轮廓（闭合）
+│   ├── 03_s_curve_open.json                   # S 型曲线与共线平点退化（开放）
+│   ├── 04_cad_cam_nonuniform.json             # 1:8 非均匀 CAD 支架与机械凸轮
+│   └── 05_curvature_tuning_and_locality.json  # 参数调节预设与单点局部扰动对照
 └── scripts/
-    └── verify_math_and_datasets.py      # Numerical verification of formulas and all 5 datasets
+    └── verify_math_and_datasets.py            # 公式与全部数据集数值验证脚本
 ```
 
 ---
 
-## Quick Start
+## 快速开始
 
-### Requirements
+### 环境依赖
 
 - Python 3.8+
 - `numpy`
 
-### Verify Formulas and Datasets
+### 运行数值验证
 
 ```bash
 python scripts/verify_math_and_datasets.py
 ```
 
-All 13 test cases across the 5 datasets are validated for:
-- Reference quadratic orthogonality (`<r', r''> = 0`, error `<= 5.24e-14`);
-- Joint G² curvature continuity (`|κ_left - κ_right| <= 1.82e-12`);
-- Zero extraneous interior curvature peaks on non-flat segments;
-- Strict zero displacement on remote segments under single-point perturbation.
+脚本会对 5 组数据集共 13 个测试用例自动验证：
+- 参考二次曲线正交性误差 `<= 5.24e-14`；
+- 连接处 G² 曲率连续误差 `<= 1.82e-12`；
+- 非平点相邻段内部多余曲率极值数量为 `0`；
+- 单点扰动时远端曲线段位移严格为 `0`。
 
 ---
 
-## Documents & Datasets
+## 文档与数据集
 
-- **Mathematical Derivation & Implementation Spec**: [docs/algorithm_derivation.md](docs/algorithm_derivation.md)
-- **Test Control Point Datasets**: [datasets/README.md](datasets/README.md)
+- **算法推导与编码规范**：[docs/algorithm_derivation.md](docs/algorithm_derivation.md)
+- **测试控制点数据集说明**：[datasets/README.md](datasets/README.md)
 
 ---
 
-## Team Division
+## 团队分工
 
-| Module | Scope | Status |
+| 分工模块 | 任务内容 | 当前状态 |
 | :--- | :--- | :--- |
-| 1. Background & Theory | Paper study, B-spline & curvature fundamentals, slides | Planned |
-| 2. Math & Datasets | Algorithm derivation, formula summary, test datasets & verifier | Completed |
-| 3. Solver & Renderer | Python solver implementation and curve visualization | Ready for implementation |
-| 4. Benchmark & Analysis | Curvature comparison vs. cubic B-spline, plots & report | Ready for evaluation |
+| 1. 论文研读与基础 | 论文精读、B 样条与曲率基础、汇报 PPT 背景 | 待完成 |
+| 2. 推导与数据集 | 算法推导、公式整理、测试控制点数据集与数值校验 | 已完成 |
+| 3. 编码实现 | 样条求解器编码与曲线绘制 | 可基于文档与数据集开展 |
+| 4. 对比实验 | 与普通三次 B 样条对比曲率、结果图与实验分析 | 可基于数据集与指标开展 |
 
 ---
 
-## Citation
+## 引用
 
 ```bibtex
 @article{jiang2025g2,
