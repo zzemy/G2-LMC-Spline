@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README_EN.md)
 
-本仓库为 SIGGRAPH Asia 2025 论文的课程复现项目：
+本仓库为 SIGGRAPH Asia 2025 论文的 Python 复现实现：
 
 > **G² Interpolating Spline with Local Maximum Curvature**  
 > Bowen Jiang, Renjie Chen (中国科学技术大学)  
@@ -93,17 +93,6 @@ python scripts/run_experiments.py
 - **算法推导与公式整理**：[docs/algorithm_derivation.md](docs/algorithm_derivation.md)
 - **对比实验报告与结果分析**：[docs/experiment_report.md](docs/experiment_report.md)
 - **测试控制点数据集说明**：[datasets/README.md](datasets/README.md)
-
----
-
-## 团队分工
-
-| 分工模块 | 任务内容 | 当前状态 |
-| :--- | :--- | :--- |
-| 1. 论文研读与基础 | 论文精读、B 样条与曲率基础、汇报 PPT 背景 | 待完成 |
-| 2. 推导与数据集 | 算法推导、公式整理、测试控制点数据集 | 已完成 |
-| 3. 编码实现 | 样条求解器、曲线及曲率梳绘制 | 已完成 |
-| 4. 对比实验 | 与三次 B 样条对比曲率、结果图与实验分析报告 | 已完成 |
 
 ---
 

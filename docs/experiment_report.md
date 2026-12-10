@@ -1,6 +1,6 @@
 # 对比实验报告：G²-LMC 样条 vs. 普通三次 C² 插值 B 样条
 
-本报告汇总第 4 项工作（曲率对比实验）的定量结果与图形分析，所有数据均由 [scripts/run_experiments.py](../scripts/run_experiments.py) 自动生成并保存于 [results/](../results/)。
+本报告汇总 G²-LMC 样条与普通三次 B 样条曲率对比实验的定量结果与图形分析，所有数据均由 [scripts/run_experiments.py](../scripts/run_experiments.py) 自动生成并保存于 [results/](../results/)。
 
 ---
 

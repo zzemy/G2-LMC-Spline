@@ -1,5 +1,5 @@
 """
-Visualization utilities for G2-LMC splines and curvature combs (Task 3).
+Visualization utilities for G2-LMC splines and curvature combs.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-Benchmark & comparison experiments (Task 4):
+Benchmark & comparison experiments:
 Compare G2-LMC Spline against ordinary C2 Cubic B-Spline interpolation across
 all 5 datasets, output quantitative summaries (JSON/CSV), and generate 5 figures.
 """

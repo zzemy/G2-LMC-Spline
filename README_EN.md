@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README_EN.md)
 
-Course reproduction repository for the SIGGRAPH Asia 2025 paper:
+Python reproduction repository for the SIGGRAPH Asia 2025 paper:
 
 > **G² Interpolating Spline with Local Maximum Curvature**  
 > Bowen Jiang, Renjie Chen (University of Science and Technology of China)  
@@ -66,11 +66,17 @@ python scripts/run_experiments.py
 
 ---
 
-## Team Division
+## Citation
 
-| Module | Scope | Status |
-| :--- | :--- | :--- |
-| 1. Background & Theory | Paper study, B-spline & curvature fundamentals, slides | Planned |
-| 2. Math & Datasets | Algorithm derivation, formula summary, test datasets | Completed |
-| 3. Solver & Renderer | Python solver implementation and curvature comb visualization | Completed |
-| 4. Benchmark & Analysis | Curvature comparison vs. cubic B-spline, plots & report | Completed |
+```bibtex
+@article{jiang2025g2,
+  title     = {G2 Interpolating Spline with Local Maximum Curvature},
+  author    = {Jiang, Bowen and Chen, Renjie},
+  journal   = {ACM Transactions on Graphics (TOG)},
+  volume    = {44},
+  number    = {6},
+  articleno = {229},
+  year      = {2025},
+  publisher = {ACM}
+}
+```
