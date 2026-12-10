@@ -1,0 +1,34 @@
+dataset,case,preset,method,max_g2_err,extraneous_peaks,mean_peak_align_err,max_peak_align_err,max_abs_curvature
+01_octagon_closed.json,regular_octagon,default,G2-LMC Spline,8.881784197001252e-16,0,0.0,0.0,1.3993593413582281
+01_octagon_closed.json,regular_octagon,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,0.5285954792089687
+01_octagon_closed.json,regular_octagon,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,0.5285954792089691
+01_octagon_closed.json,nonuniform_ellipse_10,default,G2-LMC Spline,3.552713678800501e-15,0,0.0,0.0,6.751622462999221
+01_octagon_closed.json,nonuniform_ellipse_10,-,Cubic B-Spline (centripetal),0.0,2,0.0019306177956061397,0.00728841668369695,1.6797753690200816
+01_octagon_closed.json,nonuniform_ellipse_10,-,Cubic B-Spline (chord),0.0,3,0.008976040107027346,0.03304088571361854,1.7215359979893294
+02_star_closed.json,star_4_pointed_8v,default,G2-LMC Spline,4.440892098500626e-16,0,0.0,0.0,33.40692649235315
+02_star_closed.json,star_4_pointed_8v,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,1801.4263456311241
+02_star_closed.json,star_4_pointed_8v,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,1801.4263456311296
+02_star_closed.json,star_5_pointed_10v,default,G2-LMC Spline,2.1316282072803006e-14,0,0.0,0.0,59.59786713264765
+02_star_closed.json,star_5_pointed_10v,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,7222.225145058433
+02_star_closed.json,star_5_pointed_10v,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,7222.239835212966
+03_s_curve_open.json,s_curve_smooth_open,default,G2-LMC Spline,1.3322676295501878e-15,0,0.0,0.0,106.6174608134223
+03_s_curve_open.json,s_curve_smooth_open,-,Cubic B-Spline (centripetal),0.0,4,0.044982064145363335,0.08070311180323682,0.9702144746775083
+03_s_curve_open.json,s_curve_smooth_open,-,Cubic B-Spline (chord),0.0,2,0.034427789595032024,0.07085533549632284,1.029478099780106
+03_s_curve_open.json,s_curve_with_flat_point,default,G2-LMC Spline,1.7763568394002505e-15,0,0.0,0.0,2.3074340176268517
+03_s_curve_open.json,s_curve_with_flat_point,-,Cubic B-Spline (centripetal),0.0,2,0.045341070216721985,0.045341070216722124,0.36547713023744755
+03_s_curve_open.json,s_curve_with_flat_point,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,0.42054938454402835
+04_cad_cam_nonuniform.json,nonuniform_cad_bracket,default,G2-LMC Spline,4.884981308350689e-15,0,0.0,0.0,4.509660317179505
+04_cad_cam_nonuniform.json,nonuniform_cad_bracket,-,Cubic B-Spline (centripetal),0.0,3,0.029965632899018543,0.08405904012028229,14.646449130841386
+04_cad_cam_nonuniform.json,nonuniform_cad_bracket,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,5.984960667790111
+04_cad_cam_nonuniform.json,cam_lobe_closed,default,G2-LMC Spline,1.8189894035458565e-12,0,0.0,0.0,2098.7581348654066
+04_cad_cam_nonuniform.json,cam_lobe_closed,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,12.383754947010221
+04_cad_cam_nonuniform.json,cam_lobe_closed,-,Cubic B-Spline (chord),0.0,2,0.008990939110160995,0.03596375644064405,11.897937867183517
+05_curvature_tuning_and_locality.json,base_arch_11v_open,uniform_soft,G2-LMC Spline,1.7763568394002505e-15,0,0.0,0.0,1.9742678249325054
+05_curvature_tuning_and_locality.json,base_arch_11v_open,uniform_default,G2-LMC Spline,1.1102230246251565e-15,0,0.0,0.0,1.0331135591888208
+05_curvature_tuning_and_locality.json,base_arch_11v_open,uniform_sharp,G2-LMC Spline,7.771561172376096e-16,0,0.0,0.0,0.8060247629109515
+05_curvature_tuning_and_locality.json,base_arch_11v_open,peak_at_center_p5,G2-LMC Spline,1.1102230246251565e-15,0,0.0,0.0,1.0331135591888208
+05_curvature_tuning_and_locality.json,base_arch_11v_open,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,0.277919283066277
+05_curvature_tuning_and_locality.json,base_arch_11v_open,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,0.28199592048858735
+05_curvature_tuning_and_locality.json,perturbed_p5_arch_11v_open,default,G2-LMC Spline,1.1102230246251565e-15,0,0.0,0.0,3.8876044135016747
+05_curvature_tuning_and_locality.json,perturbed_p5_arch_11v_open,-,Cubic B-Spline (centripetal),0.0,0,0.0,0.0,2.58923711365549
+05_curvature_tuning_and_locality.json,perturbed_p5_arch_11v_open,-,Cubic B-Spline (chord),0.0,0,0.0,0.0,2.7494941961833876

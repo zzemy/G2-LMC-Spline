@@ -13,12 +13,12 @@ Course reproduction repository for the SIGGRAPH Asia 2025 paper:
 
 ## Overview
 
-This project reproduces an optimization-free **G²-continuous interpolating spline** whose local curvature maxima occur strictly at the input control points. Each curve segment blends two local quadratic Bézier interpolants via a quartic Bézier blending function, achieving:
+This repository implements an optimization-free **G²-continuous interpolating spline** whose local curvature maxima occur strictly at the input control points, together with a quantitative benchmark against ordinary C² cubic B-spline interpolation.
 
-- **Exact interpolation & G² continuity** across all joints;
+- **Exact interpolation & G² continuity** across all segment junctions;
 - **Local Maximum Curvature (LMC)** aligned strictly at control points;
-- **Per-point curvature control** (`a_i > 0`) for smooth-to-sharp tuning;
-- **Compact local support** without global linear/nonlinear solves;
+- **Per-point curvature parameter** (`a_i > 0`) for smooth-to-sharp tuning;
+- **Compact local support** with zero global linear/nonlinear solves;
 - **Cusp-free and intersection-free** geometry guaranteed by convex feasible regions.
 
 ---
@@ -29,17 +29,28 @@ This project reproduces an optimization-free **G²-continuous interpolating spli
 .
 ├── README.md                                  # Documentation (Chinese)
 ├── README_EN.md                               # Documentation (English)
+├── requirements.txt                           # Python dependencies
 ├── docs/
-│   └── algorithm_derivation.md                # Mathematical derivation, pseudocode, and metrics
+│   ├── algorithm_derivation.md                # Mathematical derivation and formulas
+│   └── experiment_report.md                   # Benchmark report vs. cubic B-spline
+├── src/
+│   ├── __init__.py
+│   ├── g2_lmc_spline.py                       # G2-LMC spline solver
+│   ├── cubic_bspline.py                       # C2 cubic B-spline interpolation baseline
+│   ├── metrics.py                             # Curvature alignment & continuity metrics
+│   └── visualize.py                           # Curve & curvature comb plotting utility
 ├── datasets/
 │   ├── README.md                              # Dataset specification
-│   ├── 01_octagon_closed.json                 # Regular octagon & non-uniform ellipse (closed)
-│   ├── 02_star_closed.json                    # 4-pointed & 5-pointed stars (closed)
-│   ├── 03_s_curve_open.json                   # Smooth S-curve & collinear flat-point case (open)
-│   ├── 04_cad_cam_nonuniform.json             # 1:8 non-uniform CAD bracket & cam lobe
-│   └── 05_curvature_tuning_and_locality.json  # Curvature presets & single-point perturbation
-└── scripts/
-    └── verify_math_and_datasets.py            # Numerical verification of formulas and all datasets
+│   └── 01..05_*.json                          # 5 standardized test control-point datasets
+├── scripts/
+│   ├── verify_math_and_datasets.py            # Numerical formula & dataset verifier
+│   └── run_experiments.py                     # Full benchmark & 5-figure generator
+├── tests/
+│   └── test_splines.py                        # Unit test suite
+└── results/
+    ├── benchmark_summary.json / .csv          # 33 quantitative comparison runs
+    ├── locality_summary.json                  # Per-segment perturbation displacements
+    └── fig1_*.png ~ fig5_*.png                # High-resolution comparison figures
 ```
 
 ---
@@ -47,10 +58,11 @@ This project reproduces an optimization-free **G²-continuous interpolating spli
 ## Quick Start
 
 ```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
 python scripts/verify_math_and_datasets.py
+python scripts/run_experiments.py
 ```
-
-All 13 test cases across the 5 datasets pass with orthogonality error `<= 5.24e-14`, G² continuity error `<= 1.82e-12`, zero extraneous interior curvature peaks on non-flat segments, and exact zero displacement on remote segments under single-point perturbation.
 
 ---
 
@@ -59,6 +71,6 @@ All 13 test cases across the 5 datasets pass with orthogonality error `<= 5.24e-
 | Module | Scope | Status |
 | :--- | :--- | :--- |
 | 1. Background & Theory | Paper study, B-spline & curvature fundamentals, slides | Planned |
-| 2. Math & Datasets | Algorithm derivation, formula summary, test datasets & verifier | Completed |
-| 3. Solver & Renderer | Python solver implementation and curve visualization | Ready |
-| 4. Benchmark & Analysis | Curvature comparison vs. cubic B-spline, plots & report | Ready |
+| 2. Math & Datasets | Algorithm derivation, formula summary, test datasets | Completed |
+| 3. Solver & Renderer | Python solver implementation and curvature comb visualization | Completed |
+| 4. Benchmark & Analysis | Curvature comparison vs. cubic B-spline, plots & report | Completed |
